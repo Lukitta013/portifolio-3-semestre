@@ -1,0 +1,1211 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lucas Inácio de Carvalho — Desenvolvedor Backend</title>
+<meta name="description" content="Portfólio acadêmico de Lucas Inácio de Carvalho — Desenvolvedor Backend em formação na FATEC São José dos Campos.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/devicon/2.16.0/devicon.min.css">
+
+<style>
+/* ============================================
+   DESIGN TOKENS
+   ============================================ */
+:root{
+  --bg: #0A1422;
+  --bg-soft: #0D1A2B;
+  --panel: #0F1F35;
+  --panel-2: #13243C;
+  --elevated: #17304E;
+  --line: rgba(148,180,214,0.14);
+  --line-strong: rgba(148,180,214,0.26);
+  --text: #EAF1FB;
+  --text-soft: #A9BBD4;
+  --text-muted: #5E7390;
+  --amber: #F2A341;
+  --amber-soft: rgba(242,163,65,0.14);
+  --teal: #4FD1C5;
+  --teal-soft: rgba(79,209,197,0.14);
+  --rose: #E8718A;
+
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  --maxw: 1180px;
+  --radius: 14px;
+  --radius-sm: 8px;
+}
+
+*{ box-sizing: border-box; margin:0; padding:0; }
+html{ scroll-behavior:smooth; }
+@media (prefers-reduced-motion: reduce){
+  html{ scroll-behavior:auto; }
+  *{ animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; scroll-behavior:auto !important; }
+}
+
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--font-body);
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+
+/* faint blueprint grid texture on body */
+body::before{
+  content:"";
+  position:fixed; inset:0;
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 64px 64px;
+  -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 10%, transparent 70%);
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 10%, transparent 70%);
+  opacity:0.5;
+  pointer-events:none;
+  z-index:0;
+}
+
+::selection{ background:var(--amber); color:#1A1100; }
+
+a{ color:inherit; text-decoration:none; }
+img,video{ max-width:100%; display:block; }
+button{ font-family:inherit; }
+
+.container{
+  width:100%;
+  max-width:var(--maxw);
+  margin:0 auto;
+  padding:0 28px;
+}
+
+section{ position:relative; z-index:1; }
+
+.eyebrow{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  font-family:var(--font-mono);
+  font-size:12.5px;
+  letter-spacing:0.04em;
+  color:var(--teal);
+  background:var(--teal-soft);
+  border:1px solid rgba(79,209,197,0.28);
+  padding:5px 12px 5px 10px;
+  border-radius:999px;
+  margin-bottom:18px;
+}
+.eyebrow .dot{ width:6px; height:6px; border-radius:50%; background:var(--teal); flex:none; }
+
+h1,h2,h3,h4{ font-family:var(--font-display); font-weight:600; letter-spacing:-0.01em; color:var(--text); }
+
+.section-head{ max-width:680px; margin-bottom:48px; }
+.section-head h2{ font-size:clamp(28px,4vw,40px); margin-bottom:14px; }
+.section-head p{ color:var(--text-soft); font-size:16px; }
+
+.section-pad{ padding:110px 0; }
+@media (max-width:720px){ .section-pad{ padding:72px 0; } }
+
+.divider{
+  height:1px;
+  background:linear-gradient(90deg, transparent, var(--line-strong), transparent);
+  width:100%;
+}
+
+/* ============================================
+   BUTTONS
+   ============================================ */
+.btn{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  font-family:var(--font-mono);
+  font-size:14px;
+  font-weight:500;
+  padding:13px 22px;
+  border-radius:var(--radius-sm);
+  border:1px solid var(--line-strong);
+  cursor:pointer;
+  transition:border-color .2s ease, transform .15s ease, background .2s ease;
+  white-space:nowrap;
+}
+.btn:hover{ transform:translateY(-2px); }
+.btn-primary{ background:var(--amber); color:#1A1100; border-color:var(--amber); font-weight:600; }
+.btn-primary:hover{ background:#FFB85C; }
+.btn-ghost{ background:transparent; color:var(--text); }
+.btn-ghost:hover{ border-color:var(--teal); color:var(--teal); }
+
+/* ============================================
+   NAV — styled like an API client tab bar
+   ============================================ */
+header.site-nav{
+  position:fixed; top:0; left:0; right:0;
+  z-index:100;
+  background:rgba(10,20,34,0.82);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.nav-progress{
+  position:absolute; bottom:-1px; left:0; height:2px;
+  background:linear-gradient(90deg, var(--teal), var(--amber));
+  width:0%;
+  transition:width .1s linear;
+}
+.nav-inner{
+  max-width:var(--maxw);
+  margin:0 auto;
+  padding:0 28px;
+  height:64px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+}
+.brand{
+  font-family:var(--font-mono);
+  font-size:14px;
+  font-weight:600;
+  color:var(--text);
+  display:flex;
+  align-items:center;
+  gap:9px;
+}
+.brand .lp{ color:var(--amber); }
+.brand .blip{
+  width:7px; height:7px; border-radius:50%;
+  background:var(--teal);
+  box-shadow:0 0 0 3px var(--teal-soft);
+  animation:pulse 2.4s ease-in-out infinite;
+}
+@keyframes pulse{ 0%,100%{ opacity:1; } 50%{ opacity:.35; } }
+
+.nav-links{
+  display:flex;
+  gap:4px;
+  font-family:var(--font-mono);
+  font-size:13px;
+}
+.nav-links a{
+  display:flex; flex-direction:column;
+  padding:9px 13px;
+  border-radius:var(--radius-sm);
+  color:var(--text-muted);
+  border:1px solid transparent;
+  transition:color .2s ease, border-color .2s ease, background .2s ease;
+}
+.nav-links a .method{ font-size:10px; opacity:.7; }
+.nav-links a:hover, .nav-links a.active{
+  color:var(--text);
+  background:var(--panel);
+  border-color:var(--line-strong);
+}
+.nav-links a.active .method{ color:var(--teal); }
+.nav-links a[data-method="POST"]:hover .method,
+.nav-links a[data-method="POST"].active .method{ color:var(--amber); }
+
+.nav-cta{ display:flex; align-items:center; gap:10px; }
+.nav-toggle{
+  display:none;
+  background:none; border:1px solid var(--line-strong); color:var(--text);
+  width:40px; height:40px; border-radius:var(--radius-sm);
+  align-items:center; justify-content:center;
+  cursor:pointer;
+}
+.nav-toggle svg{ width:18px; height:18px; }
+
+@media (max-width:920px){
+  .nav-links{ display:none; }
+  .nav-toggle{ display:flex; }
+  .nav-cta .btn span.full{ display:none; }
+}
+
+.mobile-menu{
+  display:none;
+  position:fixed; inset:64px 0 0 0; z-index:99;
+  background:var(--bg-soft);
+  padding:20px 28px 40px;
+  overflow-y:auto;
+}
+.mobile-menu.open{ display:block; }
+.mobile-menu a{
+  display:flex; justify-content:space-between; align-items:center;
+  font-family:var(--font-mono); font-size:15px; color:var(--text);
+  padding:18px 4px; border-bottom:1px solid var(--line);
+}
+.mobile-menu a .method{ color:var(--teal); font-size:12px; }
+
+/* ============================================
+   HERO
+   ============================================ */
+.hero{
+  padding:168px 0 110px;
+  position:relative;
+}
+.hero-grid{
+  display:grid;
+  grid-template-columns:1.05fr 0.95fr;
+  gap:56px;
+  align-items:center;
+}
+@media (max-width:980px){
+  .hero-grid{ grid-template-columns:1fr; gap:48px; }
+  .hero{ padding-top:128px; }
+}
+
+.hero h1{
+  font-size:clamp(34px,5.4vw,58px);
+  line-height:1.04;
+  margin-bottom:18px;
+}
+.hero .role-line{
+  font-family:var(--font-mono);
+  color:var(--amber);
+  font-size:clamp(15px,2vw,19px);
+  margin-bottom:22px;
+  min-height:1.6em;
+}
+.hero .role-line .cursor{
+  display:inline-block; width:9px; height:1.1em; background:var(--amber);
+  margin-left:2px; vertical-align:-3px;
+  animation:blink 1s steps(1) infinite;
+}
+@keyframes blink{ 50%{ opacity:0; } }
+
+.hero p.lead{
+  color:var(--text-soft);
+  font-size:17px;
+  max-width:540px;
+  margin-bottom:30px;
+}
+
+.status-pill{
+  display:inline-flex; align-items:center; gap:9px;
+  font-family:var(--font-mono); font-size:13px;
+  background:var(--panel); border:1px solid var(--line-strong);
+  padding:8px 14px; border-radius:999px;
+  margin-bottom:30px; color:var(--text-soft);
+}
+.status-pill .blip{ width:7px; height:7px; border-radius:50%; background:#5FE08C; box-shadow:0 0 0 3px rgba(95,224,140,.16); animation:pulse 2.4s ease-in-out infinite; }
+
+.hero-ctas{ display:flex; gap:14px; flex-wrap:wrap; }
+
+/* JSON response card — signature element */
+.json-card{
+  background:var(--panel);
+  border:1px solid var(--line-strong);
+  border-radius:var(--radius);
+  overflow:hidden;
+  box-shadow:0 30px 60px -25px rgba(0,0,0,0.55);
+}
+.json-card .jc-head{
+  display:flex; align-items:center; justify-content:space-between;
+  padding:13px 18px;
+  border-bottom:1px solid var(--line);
+  background:var(--panel-2);
+}
+.jc-head .dots{ display:flex; gap:6px; }
+.jc-head .dots span{ width:9px; height:9px; border-radius:50%; background:var(--line-strong); }
+.jc-head .req{ font-family:var(--font-mono); font-size:12px; color:var(--text-muted); }
+.json-card .jc-status{
+  display:flex; align-items:center; gap:10px;
+  padding:14px 18px 0;
+  font-family:var(--font-mono); font-size:12.5px;
+}
+.jc-status .code{ color:#5FE08C; font-weight:700; }
+.jc-status .path{ color:var(--text-muted); }
+.json-card pre{
+  font-family:var(--font-mono);
+  font-size:13px;
+  line-height:1.85;
+  padding:16px 20px 22px;
+  overflow-x:auto;
+  white-space:pre;
+}
+.tok-key{ color:#7FB7E8; }
+.tok-str{ color:#F2A341; }
+.tok-punc{ color:var(--text-muted); }
+.tok-bool{ color:#4FD1C5; }
+.tok-brace{ color:var(--text-soft); }
+
+/* ============================================
+   CURRÍCULO / TIMELINE
+   ============================================ */
+.quickfacts{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:1px;
+  background:var(--line);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  overflow:hidden;
+  margin-bottom:56px;
+}
+.quickfacts .qf{ background:var(--panel); padding:22px 24px; }
+.quickfacts .qf .label{ font-family:var(--font-mono); font-size:11.5px; color:var(--text-muted); text-transform:uppercase; letter-spacing:.06em; margin-bottom:8px; }
+.quickfacts .qf .value{ font-size:15.5px; color:var(--text); font-weight:500; }
+@media (max-width:720px){ .quickfacts{ grid-template-columns:1fr; } }
+
+.timeline{ position:relative; padding-left:32px; }
+.timeline::before{
+  content:""; position:absolute; left:5px; top:6px; bottom:6px; width:1px;
+  background:linear-gradient(var(--teal), var(--line-strong) 80%);
+}
+.t-item{ position:relative; padding-bottom:38px; }
+.t-item:last-child{ padding-bottom:0; }
+.t-item::before{
+  content:""; position:absolute; left:-32px; top:4px;
+  width:11px; height:11px; border-radius:50%;
+  background:var(--bg); border:2px solid var(--teal);
+}
+.t-item .t-meta{ font-family:var(--font-mono); font-size:12px; color:var(--teal); margin-bottom:6px; }
+.t-item h3{ font-size:18px; margin-bottom:4px; }
+.t-item .t-org{ color:var(--text-soft); font-size:14.5px; margin-bottom:6px; }
+.t-item .t-desc{ color:var(--text-muted); font-size:14.5px; max-width:560px; }
+
+/* ============================================
+   HABILIDADES
+   ============================================ */
+.skills-layout{ display:grid; grid-template-columns:1fr 1fr; gap:64px; }
+@media (max-width:920px){ .skills-layout{ grid-template-columns:1fr; gap:48px; } }
+
+.skill-group{ margin-bottom:34px; }
+.skill-group:last-child{ margin-bottom:0; }
+.skill-group .sg-title{
+  font-family:var(--font-mono); font-size:12px; letter-spacing:.06em; text-transform:uppercase;
+  color:var(--amber); margin-bottom:16px; display:flex; align-items:center; gap:10px;
+}
+.skill-group .sg-title::after{ content:""; flex:1; height:1px; background:var(--line); }
+
+.tile-grid{ display:flex; flex-wrap:wrap; gap:10px; }
+.tile{
+  display:flex; align-items:center; gap:9px;
+  background:var(--panel); border:1px solid var(--line-strong);
+  border-radius:var(--radius-sm); padding:10px 14px;
+  font-size:13.5px; color:var(--text-soft);
+  transition:border-color .2s ease, transform .15s ease, color .2s ease;
+}
+.tile:hover{ border-color:var(--teal); color:var(--text); transform:translateY(-2px); }
+.tile i{ font-size:18px; }
+.tile .mono-badge{
+  font-family:var(--font-mono); font-size:10.5px; font-weight:700;
+  background:var(--elevated); color:var(--teal);
+  border-radius:5px; padding:3px 6px; letter-spacing:.02em;
+}
+
+.soft-grid{ display:grid; grid-template-columns:1fr 1fr; gap:1px; background:var(--line); border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; }
+.soft-card{ background:var(--panel); padding:26px 24px; border-left:3px solid var(--amber); }
+.soft-card h4{ font-size:15.5px; margin-bottom:9px; }
+.soft-card p{ color:var(--text-muted); font-size:13.8px; line-height:1.65; }
+@media (max-width:600px){ .soft-grid{ grid-template-columns:1fr; } }
+
+/* ============================================
+   PROJETOS
+   ============================================ */
+.method-note{
+  background:var(--panel); border:1px solid var(--line);
+  border-left:3px solid var(--teal);
+  border-radius:var(--radius-sm);
+  padding:20px 24px; margin-bottom:56px;
+  font-size:14.5px; color:var(--text-soft); max-width:780px;
+}
+.method-note strong{ color:var(--text); }
+
+.project{
+  border:1px solid var(--line-strong);
+  border-radius:var(--radius);
+  background:var(--panel);
+  margin-bottom:36px;
+  overflow:hidden;
+}
+.project:last-child{ margin-bottom:0; }
+
+.project-head{
+  display:flex; flex-wrap:wrap; gap:14px; align-items:center; justify-content:space-between;
+  padding:22px 28px;
+  border-bottom:1px solid var(--line);
+  background:var(--panel-2);
+}
+.project-head .ph-left{ display:flex; align-items:center; gap:14px; flex-wrap:wrap; }
+.version-tag{
+  font-family:var(--font-mono); font-size:12px; font-weight:700;
+  background:var(--amber-soft); color:var(--amber);
+  border:1px solid rgba(242,163,65,.35);
+  padding:4px 10px; border-radius:999px;
+}
+.project-head h3{ font-size:21px; }
+.project-head .ph-meta{ font-family:var(--font-mono); font-size:12px; color:var(--text-muted); }
+.project-head .ph-team{ font-size:13px; color:var(--text-soft); }
+
+.project-body{ padding:28px; display:grid; grid-template-columns:1fr 1.05fr; gap:32px; }
+@media (max-width:880px){ .project-body{ grid-template-columns:1fr; } }
+
+.project-media{
+  border-radius:var(--radius-sm);
+  overflow:hidden;
+  border:1px solid var(--line);
+  background:var(--bg-soft);
+  aspect-ratio:16/10;
+  position:relative;
+}
+.project-media video, .project-media iframe{
+  width:100%; height:100%; object-fit:cover; border:0;
+  display:block; position:absolute; top:0; left:0;
+}
+.project-media{ position:relative; }
+.media-placeholder{
+  width:100%; height:100%;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px;
+  border:1px dashed var(--line-strong);
+  color:var(--text-muted); font-size:13px; text-align:center; padding:24px;
+}
+.media-placeholder svg{ width:30px; height:30px; opacity:.5; }
+.media-placeholder .edit-tag{ font-family:var(--font-mono); font-size:11px; color:var(--rose); background:rgba(232,113,138,.12); padding:3px 9px; border-radius:999px; }
+
+.project-context{
+  font-size:13.5px; color:var(--text-muted); font-style:italic;
+  border-left:2px solid var(--line-strong); padding-left:12px; margin-bottom:18px;
+}
+
+.pblock{ margin-bottom:18px; }
+.pblock:last-child{ margin-bottom:0; }
+.pblock .pb-label{ font-family:var(--font-mono); font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:var(--teal); margin-bottom:6px; }
+.pblock p{ font-size:14.5px; color:var(--text-soft); line-height:1.7; }
+
+.tag-row{ display:flex; flex-wrap:wrap; gap:8px; margin-top:16px; }
+.tag{ font-family:var(--font-mono); font-size:11.5px; background:var(--elevated); color:var(--text-soft); padding:5px 10px; border-radius:6px; }
+
+.project-footer{
+  display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:14px;
+  padding:18px 28px; border-top:1px solid var(--line); background:var(--panel-2);
+}
+.highlight-line{ font-size:13px; color:var(--text-muted); max-width:560px; }
+.highlight-line strong{ color:var(--amber); font-weight:600; }
+.repo-link{
+  display:inline-flex; align-items:center; gap:8px;
+  font-family:var(--font-mono); font-size:13px; font-weight:500;
+  color:var(--text); border:1px solid var(--line-strong); padding:9px 15px; border-radius:var(--radius-sm);
+  transition:border-color .2s, color .2s;
+}
+.repo-link:hover{ border-color:var(--teal); color:var(--teal); }
+.repo-link svg{ width:15px; height:15px; }
+
+/* ============================================
+   ATIVIDADES / CERTIFICAÇÕES
+   ============================================ */
+.activity-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:16px; }
+@media (max-width:780px){ .activity-grid{ grid-template-columns:1fr; } }
+.activity-card{
+  background:var(--panel); border:1px solid var(--line-strong); border-radius:var(--radius);
+  padding:24px 26px;
+}
+.activity-card .ac-top{ display:flex; justify-content:space-between; align-items:flex-start; gap:10px; margin-bottom:10px; }
+.activity-card h4{ font-size:16px; }
+.activity-card .ac-date{ font-family:var(--font-mono); font-size:11.5px; color:var(--teal); white-space:nowrap; }
+.activity-card .ac-org{ font-size:13.5px; color:var(--text-soft); margin-bottom:10px; }
+.activity-card p{ font-size:13.5px; color:var(--text-muted); line-height:1.65; }
+
+/* ============================================
+   CONTATO
+   ============================================ */
+.contact-section{ text-align:center; }
+.contact-section .section-head{ margin-left:auto; margin-right:auto; }
+.contact-links{ display:flex; gap:18px; justify-content:center; flex-wrap:wrap; margin-top:10px; }
+.contact-card{
+  display:flex; flex-direction:column; align-items:center; gap:14px;
+  background:var(--panel); border:1px solid var(--line-strong); border-radius:var(--radius);
+  padding:30px 36px; width:200px;
+  transition:transform .2s ease, border-color .2s ease;
+}
+.contact-card:hover{ transform:translateY(-4px); border-color:var(--teal); }
+.contact-card .ic{
+  width:46px; height:46px; border-radius:12px;
+  display:flex; align-items:center; justify-content:center;
+  background:var(--elevated);
+}
+.contact-card .ic svg{ width:22px; height:22px; }
+.contact-card .lbl{ font-family:var(--font-mono); font-size:13px; color:var(--text); font-weight:600; }
+.contact-card .sub{ font-size:11.5px; color:var(--text-muted); word-break:break-all; }
+
+/* ============================================
+   FOOTER
+   ============================================ */
+footer{
+  border-top:1px solid var(--line);
+  padding:32px 0;
+  text-align:center;
+}
+footer p{ font-family:var(--font-mono); font-size:12.5px; color:var(--text-muted); }
+footer .heart{ color:var(--rose); }
+
+/* reveal animation */
+.reveal{ opacity:0; transform:translateY(18px); transition:opacity .6s ease, transform .6s ease; }
+.reveal.in{ opacity:1; transform:translateY(0); }
+
+@media (max-width:600px){
+  .container{ padding:0 20px; }
+  .hero{ padding-top:118px; }
+  .project-head{ flex-direction:column; align-items:flex-start; }
+}
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<header class="site-nav">
+  <div class="nav-inner">
+    <a href="#inicio" class="brand"><span class="blip"></span>lucas<span class="lp">.</span>dev</a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#inicio" data-method="GET" data-target="inicio"><span class="method">GET</span>/inicio</a>
+      <a href="#curriculo" data-method="GET" data-target="curriculo"><span class="method">GET</span>/curriculo</a>
+      <a href="#habilidades" data-method="GET" data-target="habilidades"><span class="method">GET</span>/habilidades</a>
+      <a href="#projetos" data-method="GET" data-target="projetos"><span class="method">GET</span>/projetos</a>
+      <a href="#atividades" data-method="GET" data-target="atividades"><span class="method">GET</span>/atividades</a>
+      <a href="#contato" data-method="POST" data-target="contato"><span class="method">POST</span>/contato</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-primary" href="#contato"><span class="full">Vamos conversar</span><span aria-hidden="true">↗</span></a>
+      <button class="nav-toggle" id="navToggle" aria-label="Abrir menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="nav-progress" id="navProgress"></div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#inicio" data-target="inicio">Início <span class="method">GET</span></a>
+  <a href="#curriculo" data-target="curriculo">Currículo <span class="method">GET</span></a>
+  <a href="#habilidades" data-target="habilidades">Habilidades <span class="method">GET</span></a>
+  <a href="#projetos" data-target="projetos">Projetos <span class="method">GET</span></a>
+  <a href="#atividades" data-target="atividades">Atividades <span class="method">GET</span></a>
+  <a href="#contato" data-target="contato">Contato <span class="method">POST</span></a>
+</div>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="inicio">
+  <div class="container hero-grid">
+    <div class="reveal in">
+      <span class="eyebrow"><span class="dot"></span>portfólio acadêmico · DSM FATEC SJC</span>
+      <h1>Lucas Inácio<br>de Carvalho</h1>
+      <p class="role-line" id="roleLine"></p>
+      <p class="lead">
+        Sou Lucas Inácio de Carvalho, estudante de Desenvolvimento de Software Multiplataforma
+        na FATEC São José dos Campos. Tenho como foco profissional o desenvolvimento Full Stack —
+        especialmente tudo que envolve Java e ecossistema backend — mas trabalho igualmente bem
+        no frontend com React e tecnologias web modernas. Busco minha primeira oportunidade de
+        estágio ou posição júnior para aplicar engenharia de software real a problemas reais.
+      </p>
+      <div class="status-pill"><span class="blip"></span>Disponível para estágio ou posição júnior — Full Stack · Java</div>
+      <div class="hero-ctas">
+        <a href="#projetos" class="btn btn-primary">Ver projetos ↓</a>
+        <a href="#contato" class="btn btn-ghost">Entrar em contato</a>
+      </div>
+    </div>
+
+    <div class="reveal in">
+      <div class="json-card">
+        <div class="jc-head">
+          <div class="dots"><span></span><span></span><span></span></div>
+          <span class="req">request.json</span>
+        </div>
+        <div class="jc-status">
+          <span class="path">GET /lucas-inacio</span>
+          <span class="code">200 OK</span>
+        </div>
+<pre><span class="tok-brace">{</span>
+  <span class="tok-key">"nome"</span><span class="tok-punc">:</span> <span class="tok-str">"Lucas Inácio de Carvalho"</span><span class="tok-punc">,</span>
+  <span class="tok-key">"cargo_alvo"</span><span class="tok-punc">:</span> <span class="tok-str">"Dev Full Stack Jr. / Estagiário"</span><span class="tok-punc">,</span>
+  <span class="tok-key">"formacao"</span><span class="tok-punc">:</span> <span class="tok-str">"FATEC SJC — DSM (2025–2027)"</span><span class="tok-punc">,</span>
+  <span class="tok-key">"stack_principal"</span><span class="tok-punc">:</span> <span class="tok-brace">[</span><span class="tok-str">"Java"</span><span class="tok-punc">,</span> <span class="tok-str">"TypeScript"</span><span class="tok-punc">,</span> <span class="tok-str">"Python"</span><span class="tok-punc">,</span> <span class="tok-str">"PHP"</span><span class="tok-brace">]</span><span class="tok-punc">,</span>
+  <span class="tok-key">"foco"</span><span class="tok-punc">:</span> <span class="tok-brace">[</span><span class="tok-str">"Java"</span><span class="tok-punc">,</span> <span class="tok-str">"Full Stack"</span><span class="tok-punc">,</span> <span class="tok-str">"Microsserviços"</span><span class="tok-punc">,</span> <span class="tok-str">"React"</span><span class="tok-brace">]</span><span class="tok-punc">,</span>
+  <span class="tok-key">"idiomas"</span><span class="tok-punc">:</span> <span class="tok-brace">[</span><span class="tok-str">"Português (nativo)"</span><span class="tok-punc">,</span> <span class="tok-str">"Inglês (C1)"</span><span class="tok-brace">]</span><span class="tok-punc">,</span>
+  <span class="tok-key">"status"</span><span class="tok-punc">:</span> <span class="tok-bool">"open_to_work"</span>
+<span class="tok-brace">}</span></pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="container"><div class="divider"></div></div>
+
+<!-- ============ CURRÍCULO ============ -->
+<section class="section-pad" id="curriculo">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow"><span class="dot"></span>/curriculo</span>
+      <h2>Formação & trajetória</h2>
+      <p>Da base técnica no ensino técnico à formação superior em andamento, construída sobre projetos aplicados e aprendizado contínuo.</p>
+      <a href="assets/curriculo.pdf" download="Curriculo_Lucas_Inacio.pdf" class="btn btn-ghost" style="margin-top:22px;display:inline-flex;align-items:center;gap:8px;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Baixar currículo em PDF
+      </a>
+    </div>
+
+    <div class="quickfacts reveal">
+      <div class="qf">
+        <div class="label">Localização</div>
+        <div class="value">São José dos Campos, SP</div>
+      </div>
+      <div class="qf">
+        <div class="label">Objetivo</div>
+        <div class="value">Estágio / Júnior — Backend</div>
+      </div>
+      <div class="qf">
+        <div class="label">Idiomas</div>
+        <div class="value">Português (nativo) · Inglês (C1)</div>
+      </div>
+    </div>
+
+    <div class="timeline reveal">
+      <div class="t-item">
+        <div class="t-meta">2025 — 2027 (cursando)</div>
+        <h3>Desenvolvimento de Software Multiplataforma</h3>
+        <div class="t-org">FATEC São José dos Campos · Prof. Jessen Vidal</div>
+        <div class="t-desc">Formação tecnológica com ênfase em desenvolvimento full stack, conduzida por meio de projetos integrados com empresas parceiras a cada semestre.</div>
+      </div>
+      <div class="t-item">
+        <div class="t-meta">08/2025 — atual</div>
+        <h3>Comitê de Inteligência Artificial</h3>
+        <div class="t-org">Diocese de São José dos Campos</div>
+        <div class="t-desc">Atuação no desenvolvimento e na avaliação de aplicações de IA, com foco em soluções institucionais e uso responsável da tecnologia.</div>
+      </div>
+      <div class="t-item">
+        <div class="t-meta">02/2024 — 07/2024</div>
+        <h3>Desenvolvimento Front-end</h3>
+        <div class="t-org">SENAI São José dos Campos</div>
+        <div class="t-desc">Curso complementar voltado à construção de interfaces web e fundamentos de front-end.</div>
+      </div>
+      <div class="t-item">
+        <div class="t-meta">2023 — 2024 (concluído)</div>
+        <h3>Técnico em Desenvolvimento de Sistemas</h3>
+        <div class="t-org">ETEC São José dos Campos · Profa. Ilza Nascimento Pintus</div>
+        <div class="t-desc">Formação técnica de 1,5 ano com base em lógica de programação, programação orientada a objetos, estrutura de dados, banco de dados e engenharia de software — fundamento de toda a trajetória atual.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="container"><div class="divider"></div></div>
+
+<!-- ============ HABILIDADES ============ -->
+<section class="section-pad" id="habilidades">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow"><span class="dot"></span>/habilidades</span>
+      <h2>Competências</h2>
+      <p>Stack construída na prática, projeto após projeto — do tratamento de dados em nuvem à arquitetura de microsserviços.</p>
+    </div>
+
+    <div class="skills-layout">
+      <div class="reveal">
+        <div class="skill-group">
+          <div class="sg-title">Linguagens de programação</div>
+          <div class="tile-grid">
+            <div class="tile"><i class="devicon-java-plain colored"></i>Java</div>
+            <div class="tile"><i class="devicon-c-plain colored"></i>C</div>
+            <div class="tile"><i class="devicon-csharp-plain colored"></i>C#</div>
+            <div class="tile"><i class="devicon-typescript-plain colored"></i>TypeScript</div>
+            <div class="tile"><i class="devicon-javascript-plain colored"></i>JavaScript</div>
+            <div class="tile"><i class="devicon-python-plain colored"></i>Python</div>
+            <div class="tile"><i class="devicon-php-plain colored"></i>PHP</div>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <div class="sg-title">Frameworks & bibliotecas</div>
+          <div class="tile-grid">
+            <div class="tile"><i class="devicon-react-original colored"></i>React</div>
+            <div class="tile"><i class="devicon-nodejs-plain colored"></i>Node.js</div>
+            <div class="tile"><i class="devicon-laravel-plain colored"></i>Laravel</div>
+            <div class="tile"><i class="devicon-flask-original colored"></i>Flask</div>
+            <div class="tile"><span class="mono-badge">ORM</span>TypeORM</div>
+            <div class="tile"><span class="mono-badge">UI</span>DaisyUI</div>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <div class="sg-title">Banco de dados & ferramentas</div>
+          <div class="tile-grid">
+            <div class="tile"><i class="devicon-mysql-plain colored"></i>MySQL</div>
+            <div class="tile"><i class="devicon-mongodb-plain colored"></i>MongoDB</div>
+            <div class="tile"><i class="devicon-docker-plain colored"></i>Docker</div>
+            <div class="tile"><i class="devicon-git-plain colored"></i>Git</div>
+            <div class="tile"><i class="devicon-github-original colored"></i>GitHub</div>
+            <div class="tile"><i class="devicon-figma-plain colored"></i>Figma</div>
+            <div class="tile"><span class="mono-badge">KC</span>Keycloak</div>
+            <div class="tile"><span class="mono-badge">GC</span>Google Colab</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal">
+        <div class="sg-title" style="margin-bottom:16px;">Soft skills / comportamentais</div>
+        <div class="soft-grid">
+          <div class="soft-card">
+            <h4>Trabalho em equipe</h4>
+            <p>Experiência prática colaborando em squads multidisciplinares pelo Método API, sincronizando entregas de backend, frontend e dados em um mesmo ritmo de sprint.</p>
+          </div>
+          <div class="soft-card">
+            <h4>Resiliência & adaptação</h4>
+            <p>Capacidade de reagir a mudanças estruturais sob prazo — como a migração de uma arquitetura monolítica para microsserviços ainda na segunda sprint de um projeto.</p>
+          </div>
+          <div class="soft-card">
+            <h4>Comunicação transparente</h4>
+            <p>Alinhamento constante via dailies e elicitação direta de requisitos com clientes em Sprint Reviews, mantendo o time e o parceiro na mesma página.</p>
+          </div>
+          <div class="soft-card">
+            <h4>Organização & planejamento ágil</h4>
+            <p>Gestão de tarefas, prazos e fatiamento de backlog com metodologias ágeis, sustentando entregas previsíveis ciclo após ciclo.</p>
+          </div>
+          <div class="soft-card">
+            <h4>Resolução de problemas</h4>
+            <p>Capacidade de identificar gargalos críticos no sistema e transformá-los em soluções estáveis, testadas e prontas para produção.</p>
+          </div>
+          <div class="soft-card">
+            <h4>Visão analítica</h4>
+            <p>Vivência como Scrum Master acompanhando o ritmo do time, antecipando bloqueios e ajustando o planejamento antes que viralizem prazos.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="container"><div class="divider"></div></div>
+
+<!-- ============ PROJETOS ============ -->
+<section class="section-pad" id="projetos">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow"><span class="dot"></span>/projetos</span>
+      <h2>Projetos acadêmicos</h2>
+      <p>Quatro entregas, quatro níveis de maturidade — do primeiro contrato com Scrum à arquitetura de microsserviços em produção.</p>
+    </div>
+
+    <div class="method-note reveal">
+      <strong>Método API</strong> — Aprendizagem por Projetos Integrados, metodologia institucional da FATEC São José dos Campos baseada na resolução de desafios reais de mercado. Squads multidisciplinares integram as disciplinas do semestre por meio de metodologias ágeis (Scrum), em ciclos de três Sprints de aproximadamente três semanas, cada um encerrado com uma Sprint Review junto ao cliente parceiro.
+    </div>
+
+    <!-- PROJECT 1: Java the Hutt -->
+    <article class="project reveal">
+      <div class="project-head">
+        <div class="ph-left">
+          <span class="version-tag">v3.0.0</span>
+          <h3>Java the Hutt <span style="color:var(--text-muted); font-weight:400;">× GSW</span></h3>
+        </div>
+        <div>
+          <div class="ph-meta">3º semestre · DSM · 2025</div>
+        </div>
+      </div>
+      <div class="project-body">
+        <div>
+          <div class="project-media">
+            <video autoplay muted loop playsinline>
+              <source src="assets/sprint3.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="tag-row">
+            <span class="tag">Java</span>
+            <span class="tag">Spring Boot</span>
+            <span class="tag">Microsserviços</span>
+            <span class="tag">Docker</span>
+            <span class="tag">Keycloak</span>
+            <span class="tag">JWT</span>
+            <span class="tag">React</span>
+            <span class="tag">DaisyUI</span>
+          </div>
+        </div>
+        <div>
+          <div class="pblock">
+            <div class="pb-label">Descrição</div>
+            <p>Plataforma corporativa para a empresa parceira GSW, construída sob arquitetura de microsserviços para reunir, em uma única aplicação, processos que antes exigiam múltiplas frentes de atendimento.</p>
+          </div>
+          <div class="pblock">
+            <div class="pb-label">Problema identificado</div>
+            <p>A operação da GSW dependia de processos fragmentados para lidar com suas principais dores de negócio, dificultando o acompanhamento centralizado de informações pela equipe.</p>
+          </div>
+          <div class="pblock">
+            <div class="pb-label">Solução desenvolvida</div>
+            <p>Aplicação única estruturada em microsserviços, com comunicação segura entre serviços via autenticação e autorização JWT, e gerenciamento de usuários centralizado no Keycloak.</p>
+          </div>
+          <div class="pblock">
+            <div class="pb-label">Minha atuação</div>
+            <p>Desenvolvedor Full Stack, com foco principal no back-end — desenvolvimento de microsserviços e integração com o front-end da aplicação.</p>
+          </div>
+          <div class="pblock">
+            <div class="pb-label">Desafios técnicos</div>
+            <p>Adoção de uma stack nova em tempo de sprint, definição de uma arquitetura de microsserviços do zero e garantia de comunicação confiável entre serviços.</p>
+          </div>
+          <div class="pblock">
+            <div class="pb-label">Resultados obtidos</div>
+            <p>Toda a dor do cliente centralizada em uma única aplicação, com fornecimento de dados consolidados para apoiar a tomada de decisão estratégica da GSW.</p>
+          </div>
+        </div>
+      </div>
+      <div class="project-footer">
+        <p class="highlight-line"><strong>Destaque comportamental:</strong> resiliência ao migrar de arquitetura monolítica para microsserviços ainda na 2ª sprint, sem perder o prazo de entrega.</p>
+        <a class="repo-link" href="https://github.com/fatec-api/java-the-hutt" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55 0-.27-.01-1.16-.02-2.11-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.23-1.27-5.23-5.67 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.74 0c2.18-1.49 3.14-1.18 3.14-1.18.63 1.58.24 2.75.12 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.25 5.66.41.36.78 1.07.78 2.15 0 1.55-.01 2.8-.01 3.18 0 .3.21.66.79.55A10.52 10.52 0 0 0 23.5 12c0-6.35-5.15-11.5-11.5-11.5Z"/></svg>
+          Ver código
+        </a>
+      </div>
+    </article>
+
+    <!-- PROJECT 2: Kingfisher -->
+    <article class="project reveal">
+      <div class="project-head">
+        <div class="ph-left">
+          <span class="version-tag">v2.0.0</span>
+          <h3>Kingfisher <span style="color:var(--text-muted); font-weight:400;">× NeweLog</span></h3>
+        </div>
+        <div>
+          <div class="ph-meta">2º semestre · DSM · 2025 · equipe de 8</div>
+        </div>
+      </div>
+      <div class="project-body">
+        <div>
+          <div class="project-media">
+            <iframe src="https://www.youtube.com/embed/Ie3C62doMhs" title="Demonstração — Kingfisher × NeweLog" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+          </div>
+          <div class="tag-row">
+            <span class="tag">React</span>
+            <span class="tag">TypeScript</span>
+            <span class="tag">TypeORM</span>
+            <span class="tag">Banco Relacional</span>
+          </div>
+        </div>
+        <div>
+          <div class="project-context">Desenvolvido pela equipe Kingfisher para o projeto API do 2º semestre de DSM (FATEC São José dos Campos), em parceria com a empresa NeweLog.</div>
+          <div class="pblock">
+            <div class="pb-label">Descrição</div>
+            <p>Plataforma de gestão integrada criada para unificar e padronizar processos operacionais da NeweLog.</p>
+          </div>
+          <div class="pblock">
+            <div class="pb-label">Problema identificado</div>
+            <p>Parte da operação da empresa era conduzida em planilhas isoladas, o que gerava retrabalho, perda de histórico e divergências entre as informações usadas por diferentes áreas.</p>
+          </div>
+          <div class="pblock">
+            <div class="pb-label">Solução desenvolvida</div>
+            <p>Plataforma web única com modelagem de banco de dados relacional capaz de consolidar o histórico operacional da empresa, somada a interfaces padronizadas que reduzem a margem de erro na inserção de dados.</p>
+          </div>
+          <div class="pblock">
+            <div class="pb-label">Minha atuação</div>
+            <p>Atuação como Dev Team: no back-end, modelagem do modelo de dados e das regras de negócio; no front-end, desenvolvimento de telas e integração entre front-end e back-end.</p>
+          </div>
+          <div class="pblock">
+            <div class="pb-label">Desafios técnicos</div>
+            <p>Estruturação de um modelo relacional robusto o bastante para centralizar históricos operacionais complexos, somada à criação de interfaces padronizadas que reduzissem erros de inserção manual.</p>
+          </div>
+          <div class="pblock">
+            <div class="pb-label">Resultados obtidos</div>
+            <p>Fim do retrabalho gerado pela dispersão em planilhas, ganho expressivo de confiabilidade nos dados e uma base consistente para decisões estratégicas em tempo real.</p>
+          </div>
+        </div>
+      </div>
+      <div class="project-footer">
+        <p class="highlight-line"><strong>Destaque comportamental:</strong> comunicação direta via dailies e organização de backlog em um squad de 8 pessoas, sustentando entregas consistentes ao longo das 3 sprints.</p>
+        <a class="repo-link" href="https://github.com/gustasvos/kingfisher-fatec-api" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55 0-.27-.01-1.16-.02-2.11-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.23-1.27-5.23-5.67 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.74 0c2.18-1.49 3.14-1.18 3.14-1.18.63 1.58.24 2.75.12 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.25 5.66.41.36.78 1.07.78 2.15 0 1.55-.01 2.8-.01 3.18 0 .3.21.66.79.55A10.52 10.52 0 0 0 23.5 12c0-6.35-5.15-11.5-11.5-11.5Z"/></svg>
+          Ver código
+        </a>
+      </div>
+    </article>
+
+    <!-- PROJECT 3: KAY/O -->
+    <article class="project reveal">
+      <div class="project-head">
+        <div class="ph-left">
+          <span class="version-tag">v1.0.0</span>
+          <h3>KAY/O <span style="color:var(--text-muted); font-weight:400;">— KayTrack</span></h3>
+        </div>
+        <div>
+          <div class="ph-meta">1º semestre · DSM · 2025</div>
+        </div>
+      </div>
+      <div class="project-body">
+        <div>
+          <div class="project-media">
+            <video controls preload="metadata" poster="assets/poster-kayo.jpg">
+              <source src="assets/video-kayo-1-semestre.mp4" type="video/mp4">
+              Seu navegador não suporta vídeo HTML5.
+            </video>
+          </div>
+          <div class="tag-row">
+            <span class="tag">HTML5</span>
+            <span class="tag">Python</span>
+            <span class="tag">Flask</span>
+            <span class="tag">MySQL</span>
+            <span class="tag">Figma</span>
+            <span class="tag">Google Colab</span>
+          </div>
+        </div>
+        <div>
+          <div class="project-context">Tema do semestre: aplicação web de consulta e análise dos dados públicos de exportação e importação dos municípios de São Paulo.</div>
+          <div class="pblock">
+            <div class="pb-label">Objetivo</div>
+            <p>Oferecer uma ferramenta de consulta e análise que tornasse a pesquisa de dados de comércio exterior mais intuitiva e as comparações entre municípios mais simples — ampliando o acesso público à informação.</p>
+          </div>
+          <div class="pblock">
+            <div class="pb-label">Minha atuação</div>
+            <p>Scrum Master, acompanhando o ritmo do time e antecipando gargalos ao longo do desenvolvimento, além de atuação técnica no back-end, tratando e estruturando os dados públicos no Google Colab.</p>
+          </div>
+          <div class="pblock">
+            <div class="pb-label">Desafios técnicos</div>
+            <p>Tratamento de inconsistências em bases de dados públicas e volumosas com ferramentas de computação em nuvem, além da tradução de dados brutos e complexos em visualizações de fácil leitura.</p>
+          </div>
+          <div class="pblock">
+            <div class="pb-label">Resultados obtidos</div>
+            <p>Entrega de uma aplicação funcional capaz de classificar com clareza municípios em ascensão, estagnação ou declínio no comércio internacional, apoiando decisões econômicas a partir de um processo conduzido com Scrum.</p>
+          </div>
+        </div>
+      </div>
+      <div class="project-footer">
+        <p class="highlight-line"><strong>Destaque comportamental:</strong> primeiro contato com Scrum Master — organização de dailies, sprint planning, review e retrospectiva para um time iniciante na metodologia.</p>
+        <a class="repo-link" href="https://github.com/arthur-oliver/API-Crows" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55 0-.27-.01-1.16-.02-2.11-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.23-1.27-5.23-5.67 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.74 0c2.18-1.49 3.14-1.18 3.14-1.18.63 1.58.24 2.75.12 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.25 5.66.41.36.78 1.07.78 2.15 0 1.55-.01 2.8-.01 3.18 0 .3.21.66.79.55A10.52 10.52 0 0 0 23.5 12c0-6.35-5.15-11.5-11.5-11.5Z"/></svg>
+          Ver código
+        </a>
+      </div>
+    </article>
+
+    <!-- PROJECT 4: Buffast (TCC) -->
+    <article class="project reveal">
+      <div class="project-head">
+        <div class="ph-left">
+          <span class="version-tag">v0.1.0</span>
+          <h3>Buffast <span style="color:var(--text-muted); font-weight:400;">— TCC</span></h3>
+        </div>
+        <div>
+          <div class="ph-meta">Trabalho de Conclusão de Curso · ETEC · 2024</div>
+        </div>
+      </div>
+      <div class="project-body">
+        <div>
+          <div class="tag-row" style="margin-top:4px;">
+            <span class="tag">PHP</span>
+            <span class="tag">Laravel</span>
+            <span class="tag">MVC</span>
+            <span class="tag">Banco Relacional</span>
+            <span class="tag">Git</span>
+          </div>
+        </div>
+        <div>
+          <div class="pblock">
+            <div class="pb-label">Descrição</div>
+            <p>Sistema de gerenciamento de buffets para festas, com pedidos feitos via QR Code nas mesas — permitindo que convidados façam seus pedidos de forma prática, sem depender de atendimento presencial.</p>
+          </div>
+          <div class="pblock">
+            <div class="pb-label">Problema identificado</div>
+            <p>Buffets de festas costumam depender de atendimento presencial constante para registrar pedidos, gerando filas, demora e sobrecarga da equipe em eventos com grande fluxo de convidados.</p>
+          </div>
+          <div class="pblock">
+            <div class="pb-label">Solução desenvolvida</div>
+            <p>Sistema de pedidos via QR Code por mesa, com regras de negócio implementadas em PHP e Laravel (padrão MVC), modelagem de banco de dados relacional e controle de status do pedido — realizado, em preparo e finalizado.</p>
+          </div>
+          <div class="pblock">
+            <div class="pb-label">Desafios técnicos</div>
+            <p>Modelagem de um banco de dados relacional capaz de sustentar múltiplos pedidos simultâneos por mesa sem conflito de dados, e implementação da lógica de controle de status de cada pedido.</p>
+          </div>
+          <div class="pblock">
+            <div class="pb-label">Resultados obtidos</div>
+            <p>Entrega do Trabalho de Conclusão de Curso técnico com um sistema funcional, validando na prática o domínio de MVC, modelagem de dados e versionamento de código com Git.</p>
+          </div>
+        </div>
+      </div>
+      <div class="project-footer">
+        <p class="highlight-line"><strong>Marco pessoal:</strong> primeiro sistema completo desenvolvido do zero — base prática que sustentou toda a trajetória seguinte na FATEC.</p>
+        <a class="repo-link" href="https://github.com/lemelinha/Buffast" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55 0-.27-.01-1.16-.02-2.11-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.23-1.27-5.23-5.67 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.74 0c2.18-1.49 3.14-1.18 3.14-1.18.63 1.58.24 2.75.12 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.25 5.66.41.36.78 1.07.78 2.15 0 1.55-.01 2.8-.01 3.18 0 .3.21.66.79.55A10.52 10.52 0 0 0 23.5 12c0-6.35-5.15-11.5-11.5-11.5Z"/></svg>
+          Ver código
+        </a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<div class="container"><div class="divider"></div></div>
+
+<!-- ============ ATIVIDADES / CERTIFICAÇÕES ============ -->
+<section class="section-pad" id="atividades">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow"><span class="dot"></span>/atividades</span>
+      <h2>Certificações & atividades complementares</h2>
+      <p>Formação contínua além da sala de aula.</p>
+    </div>
+
+    <div class="activity-grid reveal">
+      <div class="activity-card">
+        <div class="ac-top">
+          <h4>Comitê de Inteligência Artificial</h4>
+          <span class="ac-date">08/2025 — atual</span>
+        </div>
+        <div class="ac-org">Diocese de São José dos Campos</div>
+        <p>Atuação no desenvolvimento e na avaliação de aplicações de IA, com foco em soluções institucionais e uso responsável da tecnologia.</p>
+      </div>
+      <div class="activity-card">
+        <div class="ac-top">
+          <h4>Desenvolvimento Front-end</h4>
+          <span class="ac-date">02/2024 — 07/2024</span>
+        </div>
+        <div class="ac-org">SENAI São José dos Campos</div>
+        <p>Curso complementar com foco na construção de interfaces e fundamentos de desenvolvimento front-end.</p>
+      </div>
+      <div class="activity-card">
+        <div class="ac-top">
+          <h4>Técnico em Desenvolvimento de Sistemas</h4>
+          <span class="ac-date">2023 — 2024</span>
+        </div>
+        <div class="ac-org">ETEC São José dos Campos</div>
+        <p>Formação técnica de 1,5 ano cobrindo lógica de programação, programação orientada a objetos, estrutura de dados, banco de dados e engenharia de software.</p>
+      </div>
+      <div class="activity-card">
+        <div class="ac-top">
+          <h4>Inglês — Nível avançado</h4>
+          <span class="ac-date">C1</span>
+        </div>
+        <div class="ac-org">Proficiência em leitura técnica, escrita e comunicação</div>
+        <p>Capacidade de atuar com documentação técnica, código e comunicação em inglês em contextos profissionais.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="container"><div class="divider"></div></div>
+
+<!-- ============ CONTATO ============ -->
+<section class="section-pad contact-section" id="contato">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow"><span class="dot"></span>/contato</span>
+      <h2>Vamos conversar</h2>
+      <p>Aberto a oportunidades de estágio e posições júnior em desenvolvimento backend. Envie uma mensagem ou acompanhe meu trabalho nas redes abaixo.</p>
+    </div>
+
+    <div class="contact-links reveal">
+      <a class="contact-card" href="mailto:lucasinacio8000@gmail.com">
+        <span class="ic" style="color:var(--amber);">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>
+        </span>
+        <span class="lbl">E-mail</span>
+        <span class="sub">lucasinacio8000@gmail.com</span>
+      </a>
+      <a class="contact-card" href="https://www.linkedin.com/in/luucasinacioo/" target="_blank" rel="noopener">
+        <span class="ic" style="color:#4FD1C5;">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5C4.98 4.88 3.94 6 2.5 6S0 4.88 0 3.5 1.04 1 2.5 1s2.48 1.12 2.48 2.5ZM.5 8h4V23h-4V8Zm7.5 0h3.8v2.05h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V23h-4v-6.9c0-1.65-.03-3.77-2.3-3.77-2.3 0-2.65 1.8-2.65 3.65V23h-4V8Z"/></svg>
+        </span>
+        <span class="lbl">LinkedIn</span>
+        <span class="sub">/in/luucasinacioo</span>
+      </a>
+      <a class="contact-card" href="https://github.com/Lukitta013" target="_blank" rel="noopener">
+        <span class="ic" style="color:var(--text);">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55 0-.27-.01-1.16-.02-2.11-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.23-1.27-5.23-5.67 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.74 0c2.18-1.49 3.14-1.18 3.14-1.18.63 1.58.24 2.75.12 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.25 5.66.41.36.78 1.07.78 2.15 0 1.55-.01 2.8-.01 3.18 0 .3.21.66.79.55A10.52 10.52 0 0 0 23.5 12c0-6.35-5.15-11.5-11.5-11.5Z"/></svg>
+        </span>
+        <span class="lbl">GitHub</span>
+        <span class="sub">Lukitta013</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Lucas Inácio de Carvalho · 2026 · Construído com HTML, CSS e JavaScript.</p>
+</footer>
+
+<script>
+// ---------- Mobile menu ----------
+const navToggle = document.getElementById('navToggle');
+const mobileMenu = document.getElementById('mobileMenu');
+navToggle.addEventListener('click', () => {
+  const isOpen = mobileMenu.classList.toggle('open');
+  navToggle.setAttribute('aria-expanded', isOpen);
+  navToggle.innerHTML = isOpen
+    ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg>'
+    : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>';
+});
+document.querySelectorAll('.mobile-menu a').forEach(a => {
+  a.addEventListener('click', () => {
+    mobileMenu.classList.remove('open');
+    navToggle.setAttribute('aria-expanded', false);
+    navToggle.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>';
+  });
+});
+
+// ---------- Scroll progress ----------
+const navProgress = document.getElementById('navProgress');
+function updateProgress(){
+  const h = document.documentElement;
+  const scrolled = (h.scrollTop) / (h.scrollHeight - h.clientHeight) * 100;
+  navProgress.style.width = scrolled + '%';
+}
+document.addEventListener('scroll', updateProgress, { passive:true });
+updateProgress();
+
+// ---------- Active nav link on scroll ----------
+const sections = document.querySelectorAll('section[id]');
+const navAnchors = document.querySelectorAll('.nav-links a');
+const setActive = (id) => {
+  navAnchors.forEach(a => a.classList.toggle('active', a.dataset.target === id));
+};
+const sectionObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) setActive(entry.target.id);
+  });
+}, { rootMargin: '-40% 0px -50% 0px', threshold: 0 });
+sections.forEach(s => sectionObserver.observe(s));
+
+// ---------- Reveal on scroll ----------
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting){
+      entry.target.classList.add('in');
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+// ---------- Typing effect ----------
+const roleLine = document.getElementById('roleLine');
+const roles = [
+  'desenvolvedor Full Stack em formação',
+  'apaixonado por Java & ecossistema backend',
+  'React · Spring Boot · Microsserviços'
+];
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+if (reducedMotion){
+  roleLine.textContent = roles[0];
+} else {
+  let roleIdx = 0, charIdx = 0, deleting = false;
+  function tick(){
+    const current = roles[roleIdx];
+    if (!deleting){
+      charIdx++;
+      roleLine.innerHTML = current.slice(0, charIdx) + '<span class="cursor"></span>';
+      if (charIdx === current.length){
+        deleting = true;
+        setTimeout(tick, 1600);
+        return;
+      }
+    } else {
+      charIdx--;
+      roleLine.innerHTML = current.slice(0, charIdx) + '<span class="cursor"></span>';
+      if (charIdx === 0){
+        deleting = false;
+        roleIdx = (roleIdx + 1) % roles.length;
+      }
+    }
+    setTimeout(tick, deleting ? 28 : 48);
+  }
+  tick();
+}
+</script>
+</body>
+</html>
