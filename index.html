@@ -397,12 +397,51 @@ header.site-nav{
   background:var(--elevated); color:var(--teal);
   border-radius:5px; padding:3px 6px; letter-spacing:.02em;
 }
+.tile .proj-ref{
+  font-family:var(--font-mono); font-size:10px;
+  background:rgba(79,209,197,.12); color:var(--teal);
+  border-radius:4px; padding:2px 7px; margin-left:4px;
+}
 
-.soft-grid{ display:grid; grid-template-columns:1fr 1fr; gap:1px; background:var(--line); border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; }
-.soft-card{ background:var(--panel); padding:26px 24px; border-left:3px solid var(--amber); }
-.soft-card h4{ font-size:15.5px; margin-bottom:9px; }
-.soft-card p{ color:var(--text-muted); font-size:13.8px; line-height:1.65; }
-@media (max-width:600px){ .soft-grid{ grid-template-columns:1fr; } }
+/* Soft skills — seção própria abaixo das hard skills */
+.soft-section-head{
+  display:flex; align-items:center; gap:16px; margin:64px 0 32px;
+}
+.soft-section-head .ssh-label{
+  font-family:var(--font-mono); font-size:12px; letter-spacing:.06em;
+  text-transform:uppercase; color:var(--teal); white-space:nowrap;
+}
+.soft-section-head::before,.soft-section-head::after{
+  content:""; flex:1; height:1px; background:var(--line-strong);
+}
+.soft-grid{
+  display:grid; grid-template-columns:repeat(3,1fr); gap:20px;
+}
+@media (max-width:900px){ .soft-grid{ grid-template-columns:1fr 1fr; } }
+@media (max-width:560px){ .soft-grid{ grid-template-columns:1fr; } }
+
+.soft-card{
+  background:var(--panel); border:1px solid var(--line-strong);
+  border-radius:var(--radius); padding:28px 26px;
+  position:relative; overflow:hidden;
+  transition:border-color .2s ease, transform .2s ease;
+}
+.soft-card:hover{ border-color:var(--amber); transform:translateY(-3px); }
+.soft-card::before{
+  content:""; position:absolute; top:0; left:0; right:0; height:3px;
+  background:linear-gradient(90deg,var(--amber),var(--teal));
+}
+.soft-card .sc-num{
+  font-family:var(--font-mono); font-size:11px; color:var(--text-muted);
+  margin-bottom:14px; letter-spacing:.04em;
+}
+.soft-card h4{ font-size:16px; margin-bottom:10px; color:var(--text); font-weight:600; }
+.soft-card .sc-desc{ color:var(--text-soft); font-size:14px; line-height:1.7; margin-bottom:14px; }
+.soft-card .sc-origin{
+  font-family:var(--font-mono); font-size:11.5px;
+  color:var(--teal); background:rgba(79,209,197,.1);
+  border-radius:6px; padding:6px 10px; display:inline-block;
+}
 
 /* ============================================
    PROJETOS
@@ -696,84 +735,274 @@ footer .heart{ color:var(--rose); }
 <!-- ============ HABILIDADES ============ -->
 <section class="section-pad" id="habilidades">
   <div class="container">
+
+    <!-- HARD SKILLS -->
     <div class="section-head reveal">
       <span class="eyebrow"><span class="dot"></span>/habilidades</span>
-      <h2>Competências</h2>
-      <p>Stack construída na prática, projeto após projeto — do tratamento de dados em nuvem à arquitetura de microsserviços.</p>
+      <h2>Hard skills</h2>
+      <p>Cada tecnologia foi aplicada em pelo menos um projeto real — nenhum item aqui é teórico.</p>
     </div>
 
-    <div class="skills-layout">
-      <div class="reveal">
-        <div class="skill-group">
-          <div class="sg-title">Linguagens de programação</div>
-          <div class="tile-grid">
-            <div class="tile"><i class="devicon-java-plain colored"></i>Java</div>
-            <div class="tile"><i class="devicon-c-plain colored"></i>C</div>
-            <div class="tile"><i class="devicon-csharp-plain colored"></i>C#</div>
-            <div class="tile"><i class="devicon-typescript-plain colored"></i>TypeScript</div>
-            <div class="tile"><i class="devicon-javascript-plain colored"></i>JavaScript</div>
-            <div class="tile"><i class="devicon-python-plain colored"></i>Python</div>
-            <div class="tile"><i class="devicon-php-plain colored"></i>PHP</div>
+    <div class="hs-block reveal">
+      <div class="hs-category-label">Linguagens de programação</div>
+      <div class="hs-grid">
+
+        <div class="hs-card">
+          <div class="hs-top">
+            <i class="devicon-java-plain colored"></i>
+            <span class="hs-name">Java</span>
+            <span class="hs-badge badge-main">principal</span>
           </div>
+          <p class="hs-desc">Linguagem central do 3º semestre. Desenvolvi microsserviços REST com Spring Boot, implementei autenticação JWT e integrei com Keycloak para controle de acesso entre serviços.</p>
+          <div class="hs-proj-row"><span class="proj-chip">Java the Hutt</span></div>
         </div>
 
-        <div class="skill-group">
-          <div class="sg-title">Frameworks & bibliotecas</div>
-          <div class="tile-grid">
-            <div class="tile"><i class="devicon-react-original colored"></i>React</div>
-            <div class="tile"><i class="devicon-nodejs-plain colored"></i>Node.js</div>
-            <div class="tile"><i class="devicon-laravel-plain colored"></i>Laravel</div>
-            <div class="tile"><i class="devicon-flask-original colored"></i>Flask</div>
-            <div class="tile"><span class="mono-badge">ORM</span>TypeORM</div>
-            <div class="tile"><span class="mono-badge">UI</span>DaisyUI</div>
+        <div class="hs-card">
+          <div class="hs-top">
+            <i class="devicon-typescript-plain colored"></i>
+            <span class="hs-name">TypeScript</span>
+            <span class="hs-badge badge-main">principal</span>
           </div>
+          <p class="hs-desc">Utilizado no frontend React do Kingfisher, com tipagem estrita em componentes, hooks e na camada de integração com a API via TypeORM no backend Node.</p>
+          <div class="hs-proj-row"><span class="proj-chip">Kingfisher</span></div>
         </div>
 
-        <div class="skill-group">
-          <div class="sg-title">Banco de dados & ferramentas</div>
-          <div class="tile-grid">
-            <div class="tile"><i class="devicon-mysql-plain colored"></i>MySQL</div>
-            <div class="tile"><i class="devicon-mongodb-plain colored"></i>MongoDB</div>
-            <div class="tile"><i class="devicon-docker-plain colored"></i>Docker</div>
-            <div class="tile"><i class="devicon-git-plain colored"></i>Git</div>
-            <div class="tile"><i class="devicon-github-original colored"></i>GitHub</div>
-            <div class="tile"><i class="devicon-figma-plain colored"></i>Figma</div>
-            <div class="tile"><span class="mono-badge">KC</span>Keycloak</div>
-            <div class="tile"><span class="mono-badge">GC</span>Google Colab</div>
+        <div class="hs-card">
+          <div class="hs-top">
+            <i class="devicon-python-plain colored"></i>
+            <span class="hs-name">Python</span>
           </div>
+          <p class="hs-desc">Responsável pelo tratamento e análise de dados de importação e exportação dos municípios de SP no Google Colab, gerando os datasets consumidos pela API Flask.</p>
+          <div class="hs-proj-row"><span class="proj-chip">KAY/O</span></div>
         </div>
-      </div>
 
-      <div class="reveal">
-        <div class="sg-title" style="margin-bottom:16px;">Soft skills / comportamentais</div>
-        <div class="soft-grid">
-          <div class="soft-card">
-            <h4>Trabalho em equipe</h4>
-            <p>Experiência prática colaborando em squads multidisciplinares pelo Método API, sincronizando entregas de backend, frontend e dados em um mesmo ritmo de sprint.</p>
+        <div class="hs-card">
+          <div class="hs-top">
+            <i class="devicon-php-plain colored"></i>
+            <span class="hs-name">PHP</span>
           </div>
-          <div class="soft-card">
-            <h4>Resiliência & adaptação</h4>
-            <p>Capacidade de reagir a mudanças estruturais sob prazo — como a migração de uma arquitetura monolítica para microsserviços ainda na segunda sprint de um projeto.</p>
-          </div>
-          <div class="soft-card">
-            <h4>Comunicação transparente</h4>
-            <p>Alinhamento constante via dailies e elicitação direta de requisitos com clientes em Sprint Reviews, mantendo o time e o parceiro na mesma página.</p>
-          </div>
-          <div class="soft-card">
-            <h4>Organização & planejamento ágil</h4>
-            <p>Gestão de tarefas, prazos e fatiamento de backlog com metodologias ágeis, sustentando entregas previsíveis ciclo após ciclo.</p>
-          </div>
-          <div class="soft-card">
-            <h4>Resolução de problemas</h4>
-            <p>Capacidade de identificar gargalos críticos no sistema e transformá-los em soluções estáveis, testadas e prontas para produção.</p>
-          </div>
-          <div class="soft-card">
-            <h4>Visão analítica</h4>
-            <p>Vivência como Scrum Master acompanhando o ritmo do time, antecipando bloqueios e ajustando o planejamento antes que viralizem prazos.</p>
-          </div>
+          <p class="hs-desc">Linguagem base do TCC. Implementei toda a lógica de negócio do sistema Buffast — cadastro de produtos, pedidos via QR Code e fluxo de status da cozinha ao cliente.</p>
+          <div class="hs-proj-row"><span class="proj-chip">Buffast (TCC)</span></div>
         </div>
+
+        <div class="hs-card">
+          <div class="hs-top">
+            <i class="devicon-javascript-plain colored"></i>
+            <span class="hs-name">JavaScript</span>
+          </div>
+          <p class="hs-desc">Usado em scripts de integração frontend e na construção de páginas interativas, complementando os projetos com TypeScript e PHP.</p>
+          <div class="hs-proj-row"><span class="proj-chip">KAY/O</span><span class="proj-chip">Kingfisher</span></div>
+        </div>
+
+        <div class="hs-card">
+          <div class="hs-top">
+            <i class="devicon-c-plain colored"></i>
+            <span class="hs-name">C</span>
+          </div>
+          <p class="hs-desc">Base de algoritmos, ponteiros e gerenciamento de memória estudados na ETEC — fundamento para raciocínio de performance e estrutura de dados.</p>
+          <div class="hs-proj-row"><span class="proj-chip">ETEC · base técnica</span></div>
+        </div>
+
+        <div class="hs-card">
+          <div class="hs-top">
+            <i class="devicon-csharp-plain colored"></i>
+            <span class="hs-name">C#</span>
+          </div>
+          <p class="hs-desc">POO avançada, herança, interfaces e design patterns praticados no ensino técnico, solidificando os fundamentos que suportam o desenvolvimento em Java.</p>
+          <div class="hs-proj-row"><span class="proj-chip">ETEC · base técnica</span></div>
+        </div>
+
       </div>
     </div>
+
+    <div class="hs-block reveal">
+      <div class="hs-category-label">Frameworks & bibliotecas</div>
+      <div class="hs-grid">
+
+        <div class="hs-card">
+          <div class="hs-top">
+            <i class="devicon-react-original colored"></i>
+            <span class="hs-name">React</span>
+            <span class="hs-badge badge-main">principal</span>
+          </div>
+          <p class="hs-desc">Frontend do Kingfisher e do Java the Hutt construídos com React + TypeScript. Componentização, gerenciamento de estado e integração com APIs REST.</p>
+          <div class="hs-proj-row"><span class="proj-chip">Kingfisher</span><span class="proj-chip">Java the Hutt</span></div>
+        </div>
+
+        <div class="hs-card">
+          <div class="hs-top">
+            <span class="mono-badge">Boot</span>
+            <span class="hs-name">Spring Boot</span>
+            <span class="hs-badge badge-main">principal</span>
+          </div>
+          <p class="hs-desc">Framework central do Java the Hutt: construí APIs REST para os microsserviços, configurei segurança com Spring Security + JWT e gerenciei a comunicação entre serviços.</p>
+          <div class="hs-proj-row"><span class="proj-chip">Java the Hutt</span></div>
+        </div>
+
+        <div class="hs-card">
+          <div class="hs-top">
+            <i class="devicon-laravel-plain colored"></i>
+            <span class="hs-name">Laravel</span>
+          </div>
+          <p class="hs-desc">Framework MVC do TCC. Estruturei rotas, controllers e models para o sistema Buffast, implementando o padrão Repository e migrações de banco de dados.</p>
+          <div class="hs-proj-row"><span class="proj-chip">Buffast (TCC)</span></div>
+        </div>
+
+        <div class="hs-card">
+          <div class="hs-top">
+            <i class="devicon-flask-original colored"></i>
+            <span class="hs-name">Flask</span>
+          </div>
+          <p class="hs-desc">API REST leve em Python que serviu os dados de comércio exterior tratados no Colab para o frontend KAY/O, com endpoints de consulta por município e produto.</p>
+          <div class="hs-proj-row"><span class="proj-chip">KAY/O</span></div>
+        </div>
+
+        <div class="hs-card">
+          <div class="hs-top">
+            <span class="mono-badge">ORM</span>
+            <span class="hs-name">TypeORM</span>
+          </div>
+          <p class="hs-desc">Mapeamento objeto-relacional do Kingfisher: defini entidades, relacionamentos e migrations no banco relacional usando decorators TypeScript.</p>
+          <div class="hs-proj-row"><span class="proj-chip">Kingfisher</span></div>
+        </div>
+
+        <div class="hs-card">
+          <div class="hs-top">
+            <span class="mono-badge">UI</span>
+            <span class="hs-name">DaisyUI</span>
+          </div>
+          <p class="hs-desc">Biblioteca de componentes sobre Tailwind CSS utilizada para construir as interfaces do Java the Hutt de forma consistente e responsiva com velocidade de prototipação.</p>
+          <div class="hs-proj-row"><span class="proj-chip">Java the Hutt</span></div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="hs-block reveal">
+      <div class="hs-category-label">Banco de dados & ferramentas</div>
+      <div class="hs-grid">
+
+        <div class="hs-card">
+          <div class="hs-top">
+            <i class="devicon-mysql-plain colored"></i>
+            <span class="hs-name">MySQL</span>
+          </div>
+          <p class="hs-desc">Modelagem relacional, queries otimizadas e procedures no Buffast e KAY/O. Responsável pelo schema do banco e pela integridade referencial dos dados.</p>
+          <div class="hs-proj-row"><span class="proj-chip">Buffast</span><span class="proj-chip">KAY/O</span></div>
+        </div>
+
+        <div class="hs-card">
+          <div class="hs-top">
+            <i class="devicon-mongodb-plain colored"></i>
+            <span class="hs-name">MongoDB</span>
+          </div>
+          <p class="hs-desc">Banco NoSQL utilizado em um dos microsserviços do Java the Hutt para persistência de logs de auditoria e dados de sessão, aproveitando a flexibilidade de documentos.</p>
+          <div class="hs-proj-row"><span class="proj-chip">Java the Hutt</span></div>
+        </div>
+
+        <div class="hs-card">
+          <div class="hs-top">
+            <i class="devicon-docker-plain colored"></i>
+            <span class="hs-name">Docker</span>
+          </div>
+          <p class="hs-desc">Cada microsserviço do Java the Hutt foi containerizado com Dockerfile próprio e orquestrado via Docker Compose, garantindo ambiente reproduzível entre dev e produção.</p>
+          <div class="hs-proj-row"><span class="proj-chip">Java the Hutt</span></div>
+        </div>
+
+        <div class="hs-card">
+          <div class="hs-top">
+            <i class="devicon-git-plain colored"></i>
+            <span class="hs-name">Git & GitHub</span>
+          </div>
+          <p class="hs-desc">Versionamento com Git Flow em todos os projetos: branches por feature, pull requests com code review e pipeline de merge para main protegida.</p>
+          <div class="hs-proj-row"><span class="proj-chip">Todos os projetos</span></div>
+        </div>
+
+        <div class="hs-card">
+          <div class="hs-top">
+            <i class="devicon-figma-plain colored"></i>
+            <span class="hs-name">Figma</span>
+          </div>
+          <p class="hs-desc">Como Scrum Master do KAY/O, conduzi a prototipação das telas no Figma antes do desenvolvimento, validando fluxos com o cliente na Sprint Review.</p>
+          <div class="hs-proj-row"><span class="proj-chip">KAY/O</span></div>
+        </div>
+
+        <div class="hs-card">
+          <div class="hs-top">
+            <span class="mono-badge">KC</span>
+            <span class="hs-name">Keycloak</span>
+          </div>
+          <p class="hs-desc">Configurei o realm, clients e roles do Keycloak no Java the Hutt para SSO entre microsserviços, gerando tokens JWT validados pelo Spring Security em cada serviço.</p>
+          <div class="hs-proj-row"><span class="proj-chip">Java the Hutt</span></div>
+        </div>
+
+        <div class="hs-card">
+          <div class="hs-top">
+            <span class="mono-badge">GC</span>
+            <span class="hs-name">Google Colab</span>
+          </div>
+          <p class="hs-desc">Ambiente de análise exploratória e limpeza dos dados brutos de importação/exportação do Estado de SP antes da ingestão na API Flask do KAY/O.</p>
+          <div class="hs-proj-row"><span class="proj-chip">KAY/O</span></div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- SOFT SKILLS -->
+    <div class="soft-section reveal">
+      <div class="soft-section-title">
+        <span class="eyebrow" style="margin-bottom:0;"><span class="dot"></span>comportamentais</span>
+        <h2>Soft skills</h2>
+        <p>Competências desenvolvidas e comprovadas durante os projetos — cada uma com origem documentada.</p>
+      </div>
+
+      <div class="soft-grid">
+
+        <div class="soft-card">
+          <div class="sc-num">01</div>
+          <h4>Trabalho em equipe</h4>
+          <p class="sc-desc">No Kingfisher, squad de 8 pessoas com papéis distintos. Coordenei a camada de backend com outros 3 devs enquanto mantinha sincronia com frontend e design — entregando as três sprints sem retrabalho por falta de alinhamento.</p>
+          <span class="sc-origin">→ Kingfisher · Java the Hutt · KAY/O</span>
+        </div>
+
+        <div class="soft-card">
+          <div class="sc-num">02</div>
+          <h4>Resiliência & adaptação</h4>
+          <p class="sc-desc">No Java the Hutt, o cliente redefiniu o escopo na Sprint 2: saímos de um monólito para arquitetura de microsserviços em produção em menos de três semanas. Reestruturei minha parte do backend sem atrasar a entrega.</p>
+          <span class="sc-origin">→ Java the Hutt</span>
+        </div>
+
+        <div class="soft-card">
+          <div class="sc-num">03</div>
+          <h4>Comunicação com cliente</h4>
+          <p class="sc-desc">Como Scrum Master do KAY/O conduzi as três Sprint Reviews diretamente com o cliente parceiro: apresentei demos, coletei feedback técnico e traduzi as demandas para o backlog do time sem distorções.</p>
+          <span class="sc-origin">→ KAY/O (Scrum Master)</span>
+        </div>
+
+        <div class="soft-card">
+          <div class="sc-num">04</div>
+          <h4>Planejamento ágil</h4>
+          <p class="sc-desc">Fatiamento de backlog em histórias estimáveis, definição de Definition of Done e acompanhamento de burndown em todos os projetos. No KAY/O, fui responsável direto pela cerimônia de Planning e pela saúde do board.</p>
+          <span class="sc-origin">→ KAY/O · Kingfisher · Java the Hutt</span>
+        </div>
+
+        <div class="soft-card">
+          <div class="sc-num">05</div>
+          <h4>Resolução de problemas</h4>
+          <p class="sc-desc">No Java the Hutt, identifiquei uma falha de renovação de token JWT que derrubava sessões em produção. Mapeei o fluxo entre serviços, reproduzi o bug em ambiente isolado e implementei a correção antes da Sprint Review.</p>
+          <span class="sc-origin">→ Java the Hutt</span>
+        </div>
+
+        <div class="soft-card">
+          <div class="sc-num">06</div>
+          <h4>Proatividade</h4>
+          <p class="sc-desc">No Kingfisher, assumi a modelagem completa do banco de dados mesmo sem ser a tarefa designada a mim, pois o atraso naquele entregável bloquearia todo o time. A iniciativa desbloqueou o backend dois dias antes do previsto.</p>
+          <span class="sc-origin">→ Kingfisher</span>
+        </div>
+
+      </div>
+    </div>
+
   </div>
 </section>
 
